@@ -1,753 +1,742 @@
-<!DOCTYPE html>
-<html lang="hi">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Nishaan — Life Ledger</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Ambe Furniture · Steel &amp; Wooden Furniture Showroom — Kapodra Char Rasta, Surat</title>
+<meta name="description" content="Jay Ambe Furniture (જય અંબે સ્ટીલ ફર્નિચર) — steel almirahs, wardrobes, storage beds & sofa sets near Kapodra Char Rasta, Surat. 0% down payment & easy EMI (subject to eligibility). Local Surat delivery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231a12'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23c9a35f' text-anchor='middle'%3EJA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink: #14181A;
-    --ink-soft: #1D2422;
-    --card: #232B27;
-    --card-line: #303A35;
-    --paper: #E8E1CF;
-    --paper-dim: #A8A498;
-    --gold: #C99A3E;
-    --rust: #B96A52;
-    --sage: #82A46E;
-    --indigo: #7086A6;
-    --gold-bg: rgba(201,154,62,0.14);
-    --rust-bg: rgba(185,106,82,0.14);
-    --sage-bg: rgba(130,164,110,0.14);
-    --indigo-bg: rgba(112,134,166,0.14);
-  }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;background:var(--ink);color:var(--paper);
-    font-family:'IBM Plex Sans',sans-serif; height:100%; overflow-x:hidden;}
-  .mono{font-family:'IBM Plex Mono',monospace;}
-  .serif{font-family:'Fraunces',serif;}
-  #app{max-width:560px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column;}
-
-  header{padding:22px 20px 14px; border-bottom:1px solid var(--card-line);}
-  header .brand{font-family:'Fraunces',serif; font-weight:700; font-size:26px; letter-spacing:0.3px; display:flex; align-items:center; gap:8px;}
-  header .brand .mark{color:var(--gold); font-size:22px;}
-  header .tagline{color:var(--paper-dim); font-size:12.5px; margin-top:4px; letter-spacing:0.2px;}
-  header .vision-strip{margin-top:9px; font-size:12px; color:var(--paper-dim); background:var(--card); border-left:2px solid var(--gold);
-    padding:6px 10px; border-radius:0 6px 6px 0; line-height:1.4;}
-  header .vision-strip b{color:var(--paper); font-weight:500;}
-
-  main{flex:1; padding:16px 16px 90px; overflow-y:auto;}
-  .hidden{display:none !important;}
-
-  /* Tab bar */
-  nav.tabbar{position:sticky; bottom:0; display:flex; background:var(--ink-soft);
-    border-top:1px solid var(--card-line); padding:6px 6px calc(6px + env(safe-area-inset-bottom));}
-  nav.tabbar button{flex:1; background:none; border:none; color:var(--paper-dim);
-    font-family:'IBM Plex Sans',sans-serif; font-size:11px; padding:8px 2px 6px; border-radius:10px;
-    display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer;}
-  nav.tabbar button .ic{font-size:18px; line-height:1;}
-  nav.tabbar button.active{color:var(--paper); background:var(--card);}
-
-  /* Type selector */
-  .type-row{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 10px;}
-  .type-chip{border:1px solid var(--card-line); background:var(--card); color:var(--paper-dim);
-    padding:9px 13px; border-radius:20px; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:6px;
-    transition:all .15s ease;}
-  .type-chip .dot{width:8px; height:8px; border-radius:50%;}
-  .type-chip.milestone .dot{background:var(--gold);}
-  .type-chip.mistake .dot{background:var(--rust);}
-  .type-chip.win .dot{background:var(--sage);}
-  .type-chip.pattern .dot{background:var(--indigo);}
-  .type-chip.idea .dot{background:var(--indigo);}
-  .type-chip.selected{color:var(--paper); border-color:currentColor;}
-  .type-chip.milestone.selected{background:var(--gold-bg); border-color:var(--gold);}
-  .type-chip.mistake.selected{background:var(--rust-bg); border-color:var(--rust);}
-  .type-chip.win.selected{background:var(--sage-bg); border-color:var(--sage);}
-  .type-chip.pattern.selected{background:var(--indigo-bg); border-color:var(--indigo);}
-  .type-chip.idea.selected{background:var(--indigo-bg); border-color:var(--indigo);}
-
-  textarea, input[type=text]{width:100%; background:var(--card); border:1px solid var(--card-line);
-    color:var(--paper); border-radius:12px; padding:12px 13px; font-size:15px; font-family:inherit; resize:none;}
-  textarea:focus, input:focus{outline:none; border-color:var(--paper-dim);}
-  label.field-label{font-size:11px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:0.8px; margin:14px 0 6px; display:block;}
-
-  .tagchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
-  .tagchip{background:var(--card); border:1px solid var(--card-line); color:var(--paper-dim);
-    padding:4px 10px; border-radius:14px; font-size:12px; display:flex; align-items:center; gap:6px;}
-  .tagchip button{background:none; border:none; color:var(--paper-dim); cursor:pointer; font-size:13px; padding:0;}
-
-  .save-btn{width:100%; margin-top:18px; background:var(--gold); color:#1A1400; border:none;
-    padding:14px; border-radius:12px; font-size:15px; font-weight:600; cursor:pointer; font-family:'IBM Plex Sans',sans-serif;}
-  .save-btn:active{transform:scale(0.99);}
-
-  .flag-note{margin-top:12px; padding:10px 12px; background:var(--rust-bg); border:1px solid var(--rust);
-    border-radius:10px; font-size:12.5px; color:var(--paper);}
-  .toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--sage-bg);
-    border:1px solid var(--sage); color:var(--paper); padding:9px 18px; border-radius:20px; font-size:13px; z-index:50;
-    opacity:0; transition:opacity .25s ease;}
-  .toast.show{opacity:1;}
-
-  /* Timeline */
-  .day-group{margin-bottom:18px;}
-  .day-label{font-size:12px; color:var(--paper-dim); margin-bottom:8px; letter-spacing:0.3px;}
-  .entry-card{background:var(--card); border-left:3px solid var(--indigo); border-radius:8px; padding:11px 13px;
-    margin-bottom:8px; position:relative;}
-  .entry-card.milestone{border-left-color:var(--gold);}
-  .entry-card.mistake{border-left-color:var(--rust);}
-  .entry-card.win{border-left-color:var(--sage);}
-  .entry-card .entry-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;}
-  .entry-card .time{font-size:11px; color:var(--paper-dim);}
-  .entry-card .etype{font-size:10.5px; text-transform:uppercase; letter-spacing:0.6px; color:var(--paper-dim);}
-  .entry-card .txt{font-size:14.5px; line-height:1.45;}
-  .entry-card .tags{margin-top:7px; display:flex; flex-wrap:wrap; gap:5px;}
-  .entry-card .tags span{font-size:11px; color:var(--paper-dim); background:var(--ink-soft); padding:2px 8px; border-radius:10px;}
-  .entry-card .flagbadge{margin-top:7px; font-size:11px; color:var(--rust);}
-  .del-x{position:absolute; top:8px; right:10px; background:none; border:none; color:var(--paper-dim); font-size:14px; cursor:pointer;}
-
-  .filter-row{display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:12px;}
-  .filter-chip{white-space:nowrap; background:var(--card); border:1px solid var(--card-line); color:var(--paper-dim);
-    padding:6px 12px; border-radius:16px; font-size:12px; cursor:pointer;}
-  .filter-chip.active{color:var(--paper); border-color:var(--paper-dim);}
-
-  .empty{color:var(--paper-dim); font-size:13.5px; text-align:center; padding:40px 20px; line-height:1.6;}
-
-  /* Ask */
-  .ask-result-summary{display:flex; gap:8px; margin:16px 0; flex-wrap:wrap;}
-  .stat-box{flex:1; min-width:70px; background:var(--card); border:1px solid var(--card-line); border-radius:10px; padding:10px; text-align:center;}
-  .stat-box .num{font-family:'Fraunces',serif; font-size:22px; font-weight:600;}
-  .stat-box .lbl{font-size:10px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:0.4px; margin-top:2px;}
-  .goal-flag-note{background:var(--gold-bg); border:1px solid var(--gold); border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:14px;}
-
-  /* Summary */
-  .period-toggle{display:flex; gap:8px; margin-bottom:16px;}
-  .period-toggle button{flex:1; padding:9px; border-radius:10px; border:1px solid var(--card-line); background:var(--card); color:var(--paper-dim); font-size:13px; cursor:pointer;}
-  .period-toggle button.active{color:var(--paper); border-color:var(--paper-dim);}
-  .compare-row{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
-  .compare-row .lbl{width:70px; font-size:12px; color:var(--paper-dim);}
-  .bar-track{flex:1; height:8px; background:var(--card); border-radius:4px; overflow:hidden; display:flex;}
-  .bar-fill{height:100%;}
-  .compare-row .count{width:24px; text-align:right; font-size:12px; font-family:'IBM Plex Mono',monospace;}
-  .section-title{font-family:'Fraunces',serif; font-size:17px; font-weight:600; margin:20px 0 10px;}
-  .highlight-list li{font-size:13.5px; margin-bottom:6px; line-height:1.4;}
-
-  /* Goals */
-  .goal-card{background:var(--card); border:1px solid var(--card-line); border-radius:10px; padding:12px 13px; margin-bottom:10px;}
-  .goal-card .gtitle{font-weight:600; font-size:14.5px;}
-  .goal-card .gwatch{font-size:12px; color:var(--paper-dim); margin-top:4px;}
-  .goal-card .gdel{float:right; background:none; border:none; color:var(--paper-dim); cursor:pointer;}
-  .add-goal-box{border:1px dashed var(--card-line); border-radius:10px; padding:12px; margin-top:6px;}
-  .small-btn{background:var(--card); border:1px solid var(--card-line); color:var(--paper); padding:8px 14px; border-radius:9px; font-size:13px; cursor:pointer; margin-top:10px;}
-  .reset-link{color:var(--rust); font-size:12px; text-decoration:underline; background:none; border:none; cursor:pointer; margin-top:26px;}
-
-  .note-toggle{background:none; border:none; color:var(--paper-dim); font-size:12.5px; text-decoration:underline; cursor:pointer; padding:8px 0 0; display:block;}
-  .theory-chip{border:1px solid var(--card-line); background:var(--card); color:var(--paper-dim); padding:6px 11px; border-radius:16px; font-size:12.5px; cursor:pointer;}
-  .theory-chip.selected{color:var(--paper); border-color:var(--indigo); background:var(--indigo-bg);}
-  .theory-row{display:flex; gap:7px; flex-wrap:wrap; margin-top:6px;}
-  .entry-card .note-txt{margin-top:7px; font-size:13px; color:var(--paper-dim); font-style:italic; border-top:1px dashed var(--card-line); padding-top:6px;}
-  .entry-card .theory-badge{margin-top:6px; font-size:11px; color:var(--indigo); display:inline-block;}
-  .vision-box{background:var(--card); border:1px solid var(--card-line); border-radius:10px; padding:12px 13px; margin-bottom:16px;}
-  .theory-card{background:var(--card); border:1px solid var(--card-line); border-radius:10px; padding:12px 13px; margin-bottom:10px;}
-  .theory-card .ttitle{font-weight:600; font-size:14.5px;}
-  .theory-card .tdesc{font-size:12.5px; color:var(--paper-dim); margin-top:4px; line-height:1.45;}
-  .theory-card .gdel{float:right; background:none; border:none; color:var(--paper-dim); cursor:pointer;}
-  .privacy-note{font-size:11.5px; color:var(--paper-dim); line-height:1.5; margin-top:22px; padding-top:14px; border-top:1px solid var(--card-line);}
-  .pattern-alert{margin-top:10px; padding:10px 12px; background:var(--indigo-bg); border:1px solid var(--indigo); border-radius:10px; font-size:12.5px; line-height:1.5;}
-  .pattern-alert .quote{opacity:0.85; display:block; margin-top:4px; font-style:italic;}
-  .pattern-list-item{background:var(--card); border:1px solid var(--card-line); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:13px;}
-  .pattern-list-item b{color:var(--paper);}
+:root{
+  --ivory:#f7f3ec; --alabaster:#efe9dd; --card:#fffdf8;
+  --ink:#221910; --ink-soft:#6b5f51; --ink-faint:#94897a;
+  --brass:#a9853e; --brass-soft:#c9a35f; --brass-tint:#f0e6d4;
+  --line:rgba(34,25,16,.13); --line-soft:rgba(34,25,16,.08);
+  --shadow:0 18px 40px -18px rgba(34,25,16,.25);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost','Noto Sans Gujarati',system-ui,sans-serif;
+  --guj:'Noto Sans Gujarati','Jost',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--sans);cursor:pointer}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+header{position:sticky;top:0;z-index:60;background:rgba(247,243,236,.72);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line-soft);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 10px 30px -18px rgba(34,25,16,.28)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;flex:1;min-width:0}
+.brand-txt{min-width:0;overflow:hidden}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.12rem;letter-spacing:.02em;line-height:1.15;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.brand-sub{font-family:var(--guj);font-size:.7rem;color:var(--brass);letter-spacing:.08em;line-height:1.3;white-space:nowrap}
+.mark{width:40px;height:40px;flex:none;border-radius:11px;background:var(--ink);color:var(--brass-soft);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:.05em}
+nav.desk{display:none;gap:1.8rem}
+nav.desk a{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);position:relative;padding:.3rem 0}
+nav.desk a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brass);transition:width .3s}
+nav.desk a:hover{color:var(--ink)} nav.desk a:hover::after{width:100%}
+.hact{display:flex;align-items:center;gap:.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;font-size:.85rem;font-weight:500;letter-spacing:.06em;padding:.7rem 1.35rem;border:1px solid transparent;transition:.25s;white-space:nowrap}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-call{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-call:hover{border-color:var(--ink);background:var(--ink);color:var(--ivory)}
+.btn-wa{background:#1e7b4f;color:#fff;border-color:#1e7b4f}
+.btn-wa:hover{background:#16603c;border-color:#16603c;transform:translateY(-1px)}
+.btn-brass{background:var(--ink);color:var(--ivory)}
+.btn-brass:hover{background:#3a2d1e;transform:translateY(-1px)}
+.btn-line{border-color:var(--brass);color:var(--brass);background:transparent}
+.btn-line:hover{background:var(--brass);color:#fff}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:transparent;color:var(--ink)}
+.icon-btn:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.icon-btn svg{width:18px;height:18px}
+.burger{display:grid}
+nav.mobile{display:none;border-top:1px solid var(--line-soft);background:rgba(247,243,236,.97);padding:.6rem 0 1rem}
+nav.mobile.open{display:block}
+nav.mobile a{display:block;padding:.8rem 0;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px dashed var(--line-soft)}
+nav.mobile a:last-child{border-bottom:0}
+.hero{position:relative;min-height:86svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(247,243,236,.35) 0%,rgba(247,243,236,.12) 38%,rgba(34,25,16,.66) 100%)}
+.hero-inner{padding:9rem 0 3.2rem;color:#fdfaf4;max-width:640px}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(34,25,16,.46);border:1px solid rgba(253,250,244,.38);backdrop-filter:blur(8px);border-radius:999px;padding:.42rem 1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f6ecd9;white-space:nowrap}
+@media(max-width:560px){.hero-badge .st{display:none}.hero-badge{font-size:.62rem;letter-spacing:.14em;padding:.45rem .85rem}}
+.hero-badge svg{width:13px;height:13px;color:var(--brass-soft)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.7rem,10.5vw,5.4rem);line-height:1.02;margin:1.1rem 0 .9rem;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--brass-soft)}
+.hero p{font-size:clamp(.95rem,2.6vw,1.05rem);color:rgba(253,250,244,.9);max-width:46ch;margin-bottom:1.7rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.hero-cta .btn{padding:.9rem 1.6rem;font-size:.88rem}
+.hero-cta .btn-ghost{background:rgba(253,250,244,.14);border-color:rgba(253,250,244,.4);color:#fdfaf4;backdrop-filter:blur(8px)}
+.hero-cta .btn-ghost:hover{background:#fdfaf4;color:var(--ink)}
+section{padding:4.2rem 0}
+section[id]{scroll-margin-top:76px}
+.kicker{display:flex;align-items:center;gap:.8rem;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-bottom:.9rem}
+.kicker::before{content:"";width:34px;height:1px;background:var(--brass)}
+h2.sec{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,5.4vw,2.9rem);line-height:1.1;letter-spacing:-.01em}
+.sec-head{max-width:640px;margin-bottom:2.2rem}
+.sec-head p{margin-top:.8rem;color:var(--ink-soft);font-size:.98rem}
+.values{background:var(--alabaster)}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.vcard{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:1.3rem 1.1rem;transition:.3s}
+.vcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line)}
+.vico{width:42px;height:42px;border-radius:12px;background:var(--brass-tint);color:var(--brass);display:grid;place-items:center;margin-bottom:.85rem}
+.vico svg{width:20px;height:20px}
+.vcard h3{font-family:var(--serif);font-weight:600;font-size:1.12rem;line-height:1.2;margin-bottom:.3rem}
+.vcard p{font-size:.8rem;color:var(--ink-soft);line-height:1.5}
+.toolbar{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.6rem}
+.search{position:relative}
+.search input{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:.85rem 1.2rem .85rem 2.9rem;font-family:var(--sans);font-size:.95rem;color:var(--ink);outline:none;transition:.25s}
+.search input:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(169,133,62,.14)}
+.search svg{position:absolute;left:1.05rem;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-faint)}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:.55rem 1.15rem;font-size:.8rem;letter-spacing:.05em;color:var(--ink-soft);transition:.25s}
+.tab.active{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.tab:hover:not(.active){border-color:var(--brass);color:var(--brass)}
+.toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+.toolbar-controls{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.count{font-size:.8rem;color:var(--ink-faint);letter-spacing:.08em}
+.wish-send{display:none;align-items:center;gap:.45rem;border:1px solid rgba(30,123,79,.35);background:rgba(30,123,79,.08);color:#16603c;border-radius:999px;padding:.42rem .9rem;font-size:.78rem;font-weight:500}
+.wish-send.show{display:inline-flex}
+.ptoggle{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--ink-soft);cursor:pointer;user-select:none}
+.switch{position:relative;width:42px;height:24px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.sl{position:absolute;inset:0;background:#d8d0c1;border-radius:999px;transition:.3s}
+.sl::before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.3s;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.switch input:checked + .sl{background:var(--brass)}
+.switch input:checked + .sl::before{transform:translateX(18px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--line)}
+.frame{position:relative;aspect-ratio:4/4.4;overflow:hidden;background:var(--alabaster)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.card:hover .frame img{transform:scale(1.05)}
+.tag{position:absolute;top:.8rem;left:.8rem;background:rgba(34,25,16,.82);color:#f2e9d8;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;backdrop-filter:blur(6px)}
+.fav{position:absolute;top:.7rem;right:.7rem;background:rgba(253,250,244,.94);border:1px solid var(--line-soft);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft);backdrop-filter:blur(6px);transition:.2s}
+.fav.active{color:#b42318;background:#fff5f5;border-color:rgba(180,35,24,.28)}
+.fav svg{width:17px;height:17px}
+.qv{position:absolute;inset:auto .8rem .8rem .8rem;border:0;border-radius:999px;background:rgba(253,250,244,.92);backdrop-filter:blur(8px);color:var(--ink);font-size:.76rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 0;opacity:0;transform:translateY(6px);transition:.3s}
+.card:hover .qv,.card:focus-within .qv{opacity:1;transform:none}
+@media(hover:none){.qv{opacity:1;transform:none}}
+.cbody{padding:1.05rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.ccat{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.cname{font-family:var(--serif);font-weight:600;font-size:1.22rem;line-height:1.18}
+.cspec{font-size:.76rem;color:var(--ink-faint);letter-spacing:.04em}
+.cfoot{margin-top:auto;padding-top:.75rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-top:1px dashed var(--line-soft)}
+.price{font-size:.86rem;font-weight:500;color:var(--ink)}
+.price.on-wa{color:var(--brass);font-weight:500}
+.wa-mini{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:500;letter-spacing:.06em;color:#1e7b4f;border:1px solid rgba(30,123,79,.35);border-radius:999px;padding:.45rem .8rem;transition:.25s;background:transparent}
+.wa-mini:hover{background:#1e7b4f;color:#fff}
+.wa-mini svg{width:13px;height:13px}
+.cnote{margin-top:1.4rem;font-size:.74rem;color:var(--ink-faint)}
+.empty{grid-column:1/-1;text-align:center;padding:3.5rem 1rem;color:var(--ink-soft)}
+.empty .big{font-family:var(--serif);font-size:1.5rem;color:var(--ink);margin-bottom:.4rem}
+.finance{background:var(--ink);color:#efe7d8}
+.finance .kicker{color:var(--brass-soft)}
+.finance h2.sec{color:#faf5ea}
+.finance .sec-head p{color:rgba(239,231,216,.72)}
+.fgrid{display:grid;gap:1rem;grid-template-columns:1fr}
+.fcard{border:1px solid rgba(201,163,95,.25);border-radius:16px;padding:1.4rem 1.2rem;background:rgba(253,250,244,.04)}
+.fcard h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;color:#faf5ea;margin-bottom:.4rem}
+.fcard p{font-size:.85rem;color:rgba(239,231,216,.75)}
+.fcard .fn{margin-top:.5rem;font-size:.7rem;color:rgba(239,231,216,.45)}
+.fcta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.fcta .btn-wa{padding:.9rem 1.6rem}
+.fnote{font-size:.72rem;color:rgba(239,231,216,.45);max-width:52ch}
+.craft{background:var(--alabaster)}
+.crow{display:grid;gap:1.4rem;margin-bottom:2rem;align-items:center}
+.crow:last-child{margin-bottom:0}
+.cimg{border-radius:18px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow)}
+.cimg img{width:100%;height:100%;object-fit:cover}
+.ctext h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.15;margin-bottom:.7rem}
+.ctext p{color:var(--ink-soft);font-size:.94rem;margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:.4rem .85rem;background:var(--card)}
+.vgrid2{display:grid;gap:1.6rem;grid-template-columns:1fr}
+.vinfo{display:flex;flex-direction:column;gap:1.1rem}
+.vrow{display:flex;gap:.9rem;align-items:flex-start;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:1.05rem 1.1rem}
+.vrow svg{width:20px;height:20px;flex:none;color:var(--brass);margin-top:.15rem}
+.vrow h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.25rem}
+.vrow p{font-size:.92rem;color:var(--ink);line-height:1.5}
+.vrow .sub{font-size:.78rem;color:var(--ink-soft);margin-top:.15rem}
+.copyline{display:inline-flex;align-items:center;gap:.55rem;margin-top:.45rem;background:var(--brass-tint);border:1px dashed var(--brass);border-radius:999px;padding:.4rem .9rem;font-size:.85rem;font-weight:500;color:var(--ink);cursor:pointer;transition:.25s}
+.copyline:hover{background:var(--brass);color:#fff}
+.copyline svg{width:14px;height:14px}
+.mapwrap{border-radius:18px;overflow:hidden;border:1px solid var(--line-soft);min-height:300px;box-shadow:var(--shadow)}
+.mapwrap iframe{width:100%;height:100%;min-height:320px;border:0;display:block;filter:grayscale(.25) sepia(.12)}
+.vbtns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.4rem}
+footer{background:var(--ink);color:rgba(239,231,216,.65);padding:2.6rem 0 2rem;font-size:.8rem}
+.fbrand{font-family:var(--serif);font-size:1.3rem;color:#faf5ea;font-weight:600}
+.fguj{font-family:var(--guj);color:var(--brass-soft);font-size:.8rem;margin:.2rem 0 .9rem}
+.fcols{display:flex;flex-wrap:wrap;gap:2.2rem;justify-content:space-between;align-items:flex-start}
+.fcols a:hover{color:#faf5ea}
+.fbottom{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(239,231,216,.14);display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.72rem;color:rgba(239,231,216,.4)}
+.fwa{position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;width:56px;height:56px;border-radius:50%;background:#1e7b4f;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(30,123,79,.55);transition:.25s}
+.fwa:hover{transform:scale(1.07)}
+.fwa svg{width:27px;height:27px}
+.fwa::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(30,123,79,.45);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.mback{position:absolute;inset:0;background:rgba(24,17,10,.55);backdrop-filter:blur(4px)}
+.msheet{position:relative;background:var(--ivory);width:min(920px,100%);max-height:92svh;overflow-y:auto;border-radius:22px 22px 0 0;animation:up .35s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.mgrid{display:grid;grid-template-columns:1fr}
+.mimg{aspect-ratio:4/3;overflow:hidden;background:var(--alabaster)}
+.mimg img{width:100%;height:100%;object-fit:cover}
+.mbody{padding:1.6rem 1.4rem 2rem}
+.mclose{position:absolute;top:.9rem;right:.9rem;width:38px;height:38px;border-radius:50%;border:0;background:rgba(253,250,244,.92);display:grid;place-items:center;z-index:2}
+.mbody .ccat{margin-bottom:.3rem}
+.mbody h3{font-family:var(--serif);font-weight:600;font-size:1.8rem;line-height:1.12;margin-bottom:.4rem}
+.mspec{font-size:.8rem;color:var(--ink-faint);margin-bottom:1rem}
+.mprice{display:inline-flex;align-items:baseline;gap:.5rem;background:var(--brass-tint);border:1px solid var(--brass-soft);border-radius:12px;padding:.6rem 1rem;margin-bottom:1.1rem}
+.mprice strong{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--brass)}
+.mprice span{font-size:.72rem;color:var(--ink-faint)}
+.mdesc{font-size:.92rem;color:var(--ink-soft);margin-bottom:1.2rem}
+.mlist{list-style:none;display:grid;gap:.55rem;margin-bottom:1.5rem}
+.mlist li{display:flex;gap:.6rem;font-size:.86rem;color:var(--ink-soft);align-items:flex-start}
+.mlist svg{width:15px;height:15px;flex:none;color:var(--brass);margin-top:.2rem}
+.mcta{display:flex;flex-wrap:wrap;gap:.7rem}
+.mcta .btn{padding:.85rem 1.5rem}
+.toast{position:fixed;left:50%;bottom:5.4rem;transform:translate(-50%,20px);background:var(--ink);color:#f4ecdc;padding:.7rem 1.3rem;border-radius:999px;font-size:.82rem;letter-spacing:.05em;opacity:0;pointer-events:none;transition:.35s;z-index:100;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.fwa::after{animation:none}}
+@media(min-width:760px){
+  .hbar{padding:.9rem 0}
+  nav.desk{display:flex}
+  .burger{display:none}
+  .hero{min-height:92svh}
+  .hero-inner{padding-bottom:4.5rem}
+  section{padding:5.5rem 0}
+  .vgrid{grid-template-columns:repeat(4,1fr)}
+  .fgrid{grid-template-columns:repeat(3,1fr)}
+  .crow{grid-template-columns:1fr 1fr;gap:3rem}
+  .crow.rev .cimg{order:2}
+  .vgrid2{grid-template-columns:1fr 1.15fr;gap:2.6rem}
+  .mgrid{grid-template-columns:1.05fr 1fr}
+  .mimg{aspect-ratio:auto;height:100%;min-height:420px}
+  .msheet{border-radius:22px}
+  .modal{align-items:center}
+}
+@media(max-width:560px){
+  .btn-call span{display:none}
+  .hbar{gap:.5rem}
+  .mark{width:30px;height:30px;border-radius:8px;font-size:.8rem}
+  .brand{gap:.4rem}
+  .brand-name{font-size:.88rem;letter-spacing:0}
+  .brand-sub{font-size:.54rem}
+  .btn-call{padding:.5rem .55rem}
+  .btn-call svg{width:14px;height:14px}
+  .hact{gap:.3rem}
+  .hact .btn-wa{padding:.5rem .6rem;font-size:.66rem}
+  .hact .btn-wa svg{width:13px;height:13px}
+  .icon-btn.burger{width:34px;height:34px}
+}
 </style>
 </head>
 <body>
-<div id="app">
-  <header>
-    <div class="brand"><span class="mark">◆</span> Nishaan</div>
-    <div class="tagline">Wo pal jo maayne rakhte hain — likh, dekh, samajh.</div>
-    <div class="vision-strip hidden" id="visionStrip"></div>
-  </header>
 
-  <main id="main">
-    <!-- sections injected by JS -->
-  </main>
-
-  <nav class="tabbar">
-    <button data-tab="add" class="active"><span class="ic">✎</span>Add</button>
-    <button data-tab="timeline"><span class="ic">▤</span>Timeline</button>
-    <button data-tab="ask"><span class="ic">◑</span>Ask</button>
-    <button data-tab="summary"><span class="ic">≡</span>Summary</button>
-    <button data-tab="goals"><span class="ic">◎</span>Goals</button>
+<header id="hdr">
+  <div class="wrap hbar">
+    <a class="brand" href="#top" aria-label="Jay Ambe Furniture home">
+      <span class="mark">JA</span>
+      <span class="brand-txt">
+        <span class="brand-name">Jay Ambe Furniture</span><br>
+        <span class="brand-sub">જય અંબે સ્ટીલ ફર્નિચર · સુરત</span>
+      </span>
+    </a>
+    <nav class="desk" aria-label="Primary">
+      <a href="#catalog">Catalog</a>
+      <a href="#finance">Finance</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="hact">
+      <a class="btn btn-call" href="tel:+916354254255" aria-label="Call Jay Ambe Furniture">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c1 .3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>
+        <span>Call</span>
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/916354254255?text=Hello%20Jay%20Ambe%20Furniture%2C%20I%20would%20like%20to%20know%20more%20about%20your%20collection." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.58-.35ZM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.87-9.9 9.87Zm8.42-18.29A11.82 11.82 0 0 0 12.04 0C5.5 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.59 5.93L.07 24l6.35-1.66a11.85 11.85 0 0 0 5.62 1.43h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.24-6.15-3.44-8.4Z"/></svg>
+        WhatsApp
+      </a>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile" id="mnav" aria-label="Mobile">
+    <div class="wrap">
+      <a href="#catalog">Catalog</a>
+      <a href="#finance">Finance — 0% Down Payment</a>
+      <a href="#visit">Visit the Showroom</a>
+    </div>
   </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" style="padding:0">
+  <img class="bg" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/19d28d39af8f.jpg" alt="Elegant furniture showroom living space with warm ivory tones" fetchpriority="high">
+  <div class="wrap hero-inner">
+    <span class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      Near Kapodra Char Rasta · Surat<span class="st">, Gujarat</span>
+    </span>
+    <h1>Crafted Comfort<br>for <em>Everyday</em> Living</h1>
+    <p>Steel almirahs, storage beds and sofa sets — showroom-finished, built to last, and priced direct. Easy EMI with 0% down payment on eligible purchases, delivered across Surat.</p>
+    <div class="hero-cta">
+      <a class="btn btn-brass" href="#catalog">Explore Collection</a>
+      <a class="btn btn-ghost" href="https://wa.me/916354254255?text=Hello%20Jay%20Ambe%20Furniture%2C%20I%20want%20to%20visit%20your%20showroom%20near%20Kapodra%20Char%20Rasta." target="_blank" rel="noopener">WhatsApp Showroom</a>
+    </div>
+  </div>
+</section>
+
+<section class="values" style="padding:3rem 0">
+  <div class="wrap">
+    <div class="vgrid">
+      <div class="vcard rv">
+        <div class="vico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <h3>0% Down Payment / EMI</h3>
+        <p>Take furniture home today, pay in easy monthly instalments — subject to eligibility.</p>
+      </div>
+      <div class="vcard rv">
+        <div class="vico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Direct Showroom Pricing</h3>
+        <p>No middlemen, no inflated tags. Buy straight from the shop at honest Surat rates.</p>
+      </div>
+      <div class="vcard rv">
+        <div class="vico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14M9 21v-4h6v4M9 10h.01M15 10h.01"/></svg></div>
+        <h3>Custom &amp; Storage Options</h3>
+        <p>Extra shelves, lockers, drawer units and made-to-measure sizes for your home.</p>
+      </div>
+      <div class="vcard rv">
+        <div class="vico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h11v12M14 9h4l3 3v5a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <h3>Fast Surat Delivery</h3>
+        <p>Quick, careful doorstep delivery across Surat — handled by our own team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">01 — The Collection</div>
+      <h2 class="sec">The Digital Catalog</h2>
+      <p>Save items with the heart icon to build your shortlist, then send everything on WhatsApp in one tap.</p>
+    </div>
+    <div class="toolbar rv">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Search almari, bed, sofa, table…" aria-label="Search catalog">
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Categories">
+        <button class="tab active" data-cat="all">All</button>
+        <button class="tab" data-cat="wishlist" id="wishTab">Wishlist (0)</button>
+        <button class="tab" data-cat="steel">Steel Almari (Kabat)</button>
+        <button class="tab" data-cat="wardrobe">Wooden Wardrobes</button>
+        <button class="tab" data-cat="beds">Beds &amp; Storage</button>
+        <button class="tab" data-cat="sofa">L-Shape &amp; Sofa Sets</button>
+        <button class="tab" data-cat="tables">Tables &amp; Seating</button>
+      </div>
+      <div class="toolbar-row">
+        <span class="count" id="count"></span>
+        <div class="toolbar-controls">
+          <a class="wish-send" id="wishSend" href="#" target="_blank" rel="noopener">Send Wishlist on WhatsApp</a>
+          <label class="ptoggle">Show indicative prices
+            <span class="switch"><input type="checkbox" id="priceToggle"><span class="sl"></span></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="cnote">*Indicative showroom pricing, shown only as guidance. Final price depends on finish, size and current stock — confirm the exact quote on WhatsApp. EMI and 0% down payment subject to eligibility.</p>
+  </div>
+</section>
+
+<section id="finance" class="finance">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">02 — Easy Finance</div>
+      <h2 class="sec">Furnish Now,<br>Pay Comfortably</h2>
+      <p>Good furniture shouldn't wait for payday. We keep paperwork minimal and the process simple — most customers get an answer the same day.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fcard rv">
+        <h3>0% Down Payment</h3>
+        <p>On eligible purchases, take your almari, bed or sofa home without paying anything upfront.</p>
+        <p class="fn">Subject to eligibility &amp; approved finance partners.</p>
+      </div>
+      <div class="fcard rv">
+        <h3>Easy Monthly EMI</h3>
+        <p>Flexible instalment plans from a few hundred rupees a month — choose a tenure that fits your budget.</p>
+        <p class="fn">Plans arranged at the showroom with valid ID &amp; basic documents.</p>
+      </div>
+      <div class="fcard rv">
+        <h3>Direct Showroom Rates</h3>
+        <p>Finance is arranged on our direct showroom pricing — no hidden mark-ups added to cover the EMI.</p>
+        <p class="fn">Cash and UPI payments always welcome at the counter.</p>
+      </div>
+    </div>
+    <div class="fcta rv">
+      <a class="btn btn-wa" href="https://wa.me/916354254255?text=Hello%20Jay%20Ambe%20Furniture%2C%20I%20want%20to%20check%20my%20EMI%20%2F%200%25%20down%20payment%20eligibility." target="_blank" rel="noopener">Check My EMI Eligibility</a>
+      <p class="fnote">Takes under a minute — send us a message and we'll explain the documents and monthly plans over WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">03 — Inside the Craft</div>
+      <h2 class="sec">Built Inside-Out,<br>Not Just Outside</h2>
+      <p>The part you don't see on day one is the part we obsess over — interiors, hardware and the everyday details.</p>
+    </div>
+    <div class="crow rv">
+      <div class="cimg"><img loading="lazy" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b7188e0fdd1b.jpg" alt="Wardrobe interior with mirror panel and warm lighting"></div>
+      <div class="ctext">
+        <h3>Storage that actually works</h3>
+        <p>Open any of our steel almirahs or wardrobes and you'll find the thinking inside: deep shelves for blankets, dedicated locker compartments with their own lock for valuables, pull-out drawers at reachable height, and hanging rails placed so a kurta never creases.</p>
+        <div class="chips"><span class="chip">Interior Lockers</span><span class="chip">Drawer Units</span><span class="chip">Extra Shelves</span><span class="chip">Made to Measure</span></div>
+      </div>
+    </div>
+    <div class="crow rev rv">
+      <div class="cimg"><img loading="lazy" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e7b2a66cf951.webp" alt="Styled double bed with mattress and layered bedding"></div>
+      <div class="ctext">
+        <h3>Bed + mattress, paired right</h3>
+        <p>We help you pair the frame with the right mattress thickness for hydraulic-lift storage models, check headboard height against your room's proportions, and make sure the under-bed storage clears your mattresses and bedding.</p>
+        <div class="chips"><span class="chip">Hydraulic Storage</span><span class="chip">Mattress Pairing</span><span class="chip">Headboard Options</span></div>
+      </div>
+    </div>
+    <div class="crow rv">
+      <div class="cimg"><img loading="lazy" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/50fd3d6f619f.jpg" alt="Furniture showroom interior with displays"></div>
+      <div class="ctext">
+        <h3>See it, sit on it, then decide</h3>
+        <p>At our showroom near Kapodra Char Rasta you can check the powder-coat finish, test the hydraulic lift, sit into the sofa foam and slide every drawer yourself before placing an order.</p>
+        <div class="chips"><span class="chip">Touch &amp; Test</span><span class="chip">Finish Samples</span><span class="chip">Same-Day Quotes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">04 — Visit Us</div>
+      <h2 class="sec">Two Minutes from<br>Kapodra Char Rasta</h2>
+      <p>Drop by the showroom to see the full range — or send a WhatsApp first and we'll keep a piece ready for you to view.</p>
+    </div>
+    <div class="vgrid2">
+      <div class="vinfo rv">
+        <div class="vrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <h4>Address</h4>
+            <p>Jay Ambe Furniture · જય અંબે સ્ટીલ ફર્નિચર</p>
+            <p class="sub">Near Kapodra Char Rasta, Surat, Gujarat</p>
+            <div class="vbtns">
+              <a class="btn btn-brass" style="font-size:.8rem;padding:.6rem 1.2rem" href="https://maps.app.goo.gl/1XC5jDg8rUd5MqFg8" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </div>
+        </div>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div>
+            <h4>Opening Hours</h4>
+            <p>Open Daily · Confirm 9:00 AM – 9:00 PM</p>
+            <p class="sub">Verify exact daily showroom timing on WhatsApp before a long visit.</p>
+          </div>
+        </div>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c1 .3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>
+          <div>
+            <h4>Call / WhatsApp</h4>
+            <p><a href="tel:+916354254255">+91 63542 54255</a></p>
+            <button class="copyline" id="copyBtn" aria-label="Copy phone number 6354254255">
+              <span id="copyTxt">Tap to copy — 6354254255</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h11v12M14 9h4l3 3v5a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <div>
+            <h4>Delivery</h4>
+            <p>Fast local delivery across Surat</p>
+            <p class="sub">Careful handling by our own team — ask for your area's delivery time on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mapwrap rv">
+        <iframe title="Map — Kapodra Char Rasta, Surat" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Kapodra%20Char%20Rasta%2C%20Surat%2C%20Gujarat&z=15&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <div class="fbrand">Jay Ambe Furniture</div>
+        <div class="fguj">જય અંબે સ્ટીલ ફર્નિચર</div>
+        <p>Near Kapodra Char Rasta, Surat, Gujarat<br>+91 63542 54255 · Confirm hours on WhatsApp</p>
+      </div>
+      <div>
+        <p><a href="#catalog">Catalog</a> · <a href="#finance">Finance</a> · <a href="#visit">Visit</a></p>
+        <p style="margin-top:.5rem"><a href="https://maps.app.goo.gl/1XC5jDg8rUd5MqFg8" target="_blank" rel="noopener">Google Maps Pin</a> · <a href="https://wa.me/916354254255" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="yr"></span> Jay Ambe Furniture, Surat. All rights reserved.</span>
+      <span>EMI &amp; 0% down payment subject to eligibility · Indicative prices, final quote on WhatsApp</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fwa" href="https://wa.me/916354254255?text=Hello%20Jay%20Ambe%20Furniture%2C%20I%20have%20a%20question%20about%20your%20furniture." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.58-.35ZM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.87-9.9 9.87Zm8.42-18.29A11.82 11.82 0 0 0 12.04 0C5.5 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.59 5.93L.07 24l6.35-1.66a11.85 11.85 0 0 0 5.62 1.43h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.24-6.15-3.44-8.4Z"/></svg>
+</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mback" id="mBack"></div>
+  <div class="msheet">
+    <button class="mclose" id="mClose" aria-label="Close quick view">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="mgrid">
+      <div class="mimg"><img id="mImg" src="" alt=""></div>
+      <div class="mbody">
+        <div class="ccat" id="mCat"></div>
+        <h3 id="mTitle"></h3>
+        <div class="mspec" id="mSpec"></div>
+        <div class="mprice"><strong id="mPrice"></strong><span id="mPriceNote"></span></div>
+        <p class="mdesc" id="mDesc"></p>
+        <ul class="mlist" id="mList"></ul>
+        <div class="mcta">
+          <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener">WhatsApp Inquiry</a>
+          <button class="btn btn-line" id="mWish" type="button">Save to Wishlist</button>
+          <a class="btn btn-call" id="mCall" href="tel:+916354254255">Call Showroom</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="toast" id="toast"></div>
+
+<div class="toast" id="toast">Copied to clipboard ✓</div>
 
 <script>
-const TYPES = {
-  milestone: {label:'Milestone', icon:'🎯'},
-  mistake: {label:'Mistake', icon:'⚠️'},
-  win: {label:'Win', icon:'✅'},
-  pattern: {label:'Pattern', icon:'🌀'},
-  idea: {label:'Idea', icon:'💡'}
-};
-const STOPWORDS = new Set(['ka','ki','ke','ko','se','me','mein','hai','ho','to','ya','or','aur','na','nahi','kya','kar','karu','karna','the','tha','thi','par','pr','bhi','hi','sab','ek','es','is','wo','o','muje','mujhe','mera','meri','mere','tu','tera','teri','tere','ho','raha','rahi','the','and','the','a','i','my','me','to','do','is','it']);
+const WA = "https://wa.me/916354254255?text=";
+const CDN = "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/";
+const CATS = {steel:"Steel Almari (Kabat)",wardrobe:"Wooden Wardrobe",beds:"Beds & Storage",sofa:"L-Shape & Sofa Set",tables:"Tables & Seating"};
+const WISH_KEY = "ja_wishlist_v1";
 
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrnUWcGRzltM2MGDM57AcBN0--mDGh07pqZFUXhI6iSerdzmly-R1al59Dvf34rLUs/exec';
-const SECRET = '1xRXs92MTCEAAFSLFUL-r1dC';
+const PRODUCTS = [
+ {id:"mirror-almari",name:"3-Door Mirror Steel Almari",cat:"steel",img:CDN+"0dcb75ce62dc.jpg",dims:"78 × 36 × 19 in",finish:"Ivory Powder-Coat Steel",ind:16500,badge:"Best Seller",
+  desc:"Three full-height doors with an inset mirror, five adjustable shelves and a full-width hanging rail.",
+  feats:["Inset mirror on the centre door","5 adjustable shelves + hanging rail","Lockable doors with keyed handle","Custom colours on order"]},
+ {id:"floral-almari",name:"Floral Printed Steel Almari",cat:"steel",img:CDN+"249a2135b9ef.jpg",dims:"78 × 36 × 19 in",finish:"Floral Digital Print, Steel Body",ind:17800,badge:"",
+  desc:"Sturdy steel body dressed in a floral digital print with scratch-resistant panels.",
+  feats:["Floral digital print panels","5-tier storage interior","Scratch & moisture resistant finish","Matching side tables available"]},
+ {id:"locker-almari",name:"Interior Locker & Drawer Steel Almari",cat:"steel",img:CDN+"7e8d850e0fee.jpg",dims:"78 × 42 × 20 in",finish:"Matte Green, Locker + Drawer + Shelves",ind:21500,badge:"New Arrival",
+  desc:"Separate lockable locker for documents and jewellery, two pull-out drawers, and deep shelving.",
+  feats:["Separate lockable interior locker","2 pull-out drawers","Deep adjustable shelving","Interior light fitting ready"]},
+ {id:"wood-wardrobe",name:"Wood-Finish Wardrobe",cat:"wardrobe",img:CDN+"924b1b9a024a.jpg",dims:"80 × 48 × 22 in",finish:"Wood-Grain Laminate, Mirror + Drawers",ind:32900,badge:"",
+  desc:"Wood-grain wardrobe with a full-height mirror and three integrated drawers.",
+  feats:["Full-height mirror panel","3 integrated bottom drawers","Wood-grain laminate finish","Optional locker upgrade"]},
+ {id:"hydraulic-bed",name:"Hydraulic Storage Bed",cat:"beds",img:CDN+"6ec8423d3cc1.jpg",dims:"78 × 72 in (Queen)",finish:"Engineered Wood, Hydraulic Lift",ind:24900,badge:"Space Saver",
+  desc:"Gas-hydraulic lifts raise the mattress platform smoothly for under-bed storage.",
+  feats:["Full-perimeter hydraulic storage","Gas-lift struts — one-hand opening","Dust-protected storage bay","King size available on order"]},
+ {id:"tufted-bed",name:"Tufted Headboard Bed",cat:"beds",img:CDN+"d8ec88ae1071.jpg",dims:"78 × 72 in (Queen)",finish:"Premium Foam Tufting, Upholstered",ind:28900,badge:"",
+  desc:"Channel-tufted upholstered headboard with high-density foam over a hardwood frame.",
+  feats:["Channel-tufted headboard","High-density seat-grade foam","Choice of fabric colours","Solid hardwood frame"]},
+ {id:"led-bed",name:"LED Frame Double Bed",cat:"beds",img:CDN+"ebbaf1cc00d7.jpg",dims:"78 × 72 in (Queen)",finish:"LED Backlit Headboard, Dark Wood",ind:32500,badge:"Premium",
+  desc:"Dark wood frame with a warm-white dimmable LED halo and concealed wiring.",
+  feats:["Warm-white dimmable LED halo","Concealed switch & wiring","Under-bed drawer storage","Mattress pairing guidance included"]},
+ {id:"tan-sofa",name:"Tan L-Shape Sofa",cat:"sofa",img:CDN+"e4a00c031416.webp",dims:"8 Seater · Chaise L-Shape",finish:"Tan Leatherette, High-Density Foam",ind:38900,badge:"",
+  desc:"Generous tan L-shape sectional with wipe-clean finish and deep chaise seating.",
+  feats:["Wipe-clean tan leatherette","High-density foam cushioning","Left or right chaise configuration","Complimentary cushion set"]},
+ {id:"teal-sofa",name:"Teal Sectional Sofa",cat:"sofa",img:CDN+"3307fff18ebc.jpg",dims:"7 Seater Sectional",finish:"Teal Velvet Fabric, Kiln-Dried Frame",ind:35500,badge:"",
+  desc:"Teal sectional with tapered wooden legs and stain-release upholstery.",
+  feats:["Velvet upholstery","Kiln-dried hardwood frame","Reversible seat cushions","Stain-release fabric treatment"]},
+ {id:"charcoal-sofa",name:"Charcoal Corner Sofa",cat:"sofa",img:CDN+"d112f06e0a42.jpeg",dims:"6 Seater Corner",finish:"Charcoal Fabric, Stain-Guard Finish",ind:32900,badge:"",
+  desc:"Compact corner sofa for Surat apartments with firm supportive foam.",
+  feats:["Space-saving corner design","Stain-guard treated fabric","Firm-support foam seating","Modular layout"]},
+ {id:"fabric-32",name:"3+2 Fabric Sofa Set",cat:"sofa",img:CDN+"147b979d1f06.jpg",dims:"3+2 Seater",finish:"Beige Premium Fabric, Solid Wood Legs",ind:31500,badge:"",
+  desc:"Classic 3+2 family sofa set with removable covers and turned wood legs.",
+  feats:["3-seater + 2-seater set","Removable washable covers","Solid wood turned legs","Matching centre table available"]},
+ {id:"center-table",name:"Center Table & Counter Setup",cat:"tables",img:CDN+"b4b18d7eadd1.jpg",dims:"48 × 24 × 18 in",finish:"Solid Wood Top, Brass Accents",ind:12500,badge:"",
+  desc:"Solid-wood centre table with lower storage shelf and entryway console options.",
+  feats:["Solid wood top","Lower storage shelf","Brass-finish hardware","Counter & console setups available"]}
+];
 
-let entries = [];
-let goals = [];
-let theories = [];
-let vision = '';
-let state = { tab:'add', selectedType:'win', pendingTags:[], filterType:null, filterTag:null, searchQuery:'', summaryPeriod:'week', showNote:false, selectedTheory:null };
+let activeCat="all", query="", showPrices=false, currentModalIdx=null;
+let wishlist = new Set(JSON.parse(localStorage.getItem(WISH_KEY) || "[]"));
 
-async function loadAll(){
-  document.getElementById('main').innerHTML = '<div class="empty">Load ho raha hai...</div>';
-  try{
-    const res = await fetch(SCRIPT_URL + '?secret=' + encodeURIComponent(SECRET));
-    const data = await res.json();
-    if(data.error){ throw new Error(data.error); }
-    entries = data.entries ? JSON.parse(data.entries) : [];
-    goals = data.goals ? JSON.parse(data.goals) : [];
-    theories = data.theories ? JSON.parse(data.theories) : [];
-    vision = data.vision || '';
-  }catch(err){
-    entries = []; goals = []; theories = []; vision = '';
-    showToast('Data load nahi ho paaya — internet check karo');
-  }
-  updateVisionStrip();
-  render();
+const grid=document.getElementById("grid"), qEl=document.getElementById("q"), countEl=document.getElementById("count");
+const wishTab=document.getElementById("wishTab"), wishSend=document.getElementById("wishSend");
+const toast=document.getElementById("toast");
+
+const fmt = n => "₹" + n.toLocaleString("en-IN");
+function saveWishlist(){
+  localStorage.setItem(WISH_KEY, JSON.stringify([...wishlist]));
+  syncWishlistUI();
 }
-
-function updateVisionStrip(){
-  const el = document.getElementById('visionStrip');
-  if(vision && vision.trim()){
-    el.innerHTML = `🎯 <b>Tera goal:</b> ${escapeHtml(vision)}`;
-    el.classList.remove('hidden');
-  } else {
-    el.classList.add('hidden');
+function syncWishlistUI(){
+  const n = wishlist.size;
+  wishTab.textContent = `Wishlist (${n})`;
+  wishSend.classList.toggle("show", n > 0);
+  if(n > 0){
+    const names = PRODUCTS.filter(p => wishlist.has(p.id)).map(p => `• ${p.name} (${p.dims})`).join("\n");
+    const msg = `Hello Jay Ambe Furniture, here is my saved wishlist:\n${names}\nPlease share pricing & availability.`;
+    wishSend.href = WA + encodeURIComponent(msg);
   }
 }
-
-async function saveKey(key, value){
-  try{
-    await fetch(SCRIPT_URL, {
-      method: 'POST',
-      headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({key, value, secret: SECRET})
-    });
-    return true;
-  }catch(err){
-    showToast('Save nahi ho paya — internet check karo');
-    return false;
-  }
+function priceHTML(p){
+  return showPrices
+    ? `<span class="price">${fmt(p.ind)}<sup>*</sup> <span style="font-size:.66rem;color:var(--ink-faint)">onwards</span></span>`
+    : `<span class="price on-wa">Price on WhatsApp</span>`;
 }
-
-async function saveEntries(){ await saveKey('entries', JSON.stringify(entries)); }
-async function saveGoals(){ await saveKey('goals', JSON.stringify(goals)); }
-async function saveTheories(){ await saveKey('theories', JSON.stringify(theories)); }
-async function saveVision(){ await saveKey('vision', vision); updateVisionStrip(); }
-
+function waLink(p, extra){
+  const t = `Hello Jay Ambe Furniture, I'm interested in the *${p.name}* (${p.dims}, ${p.finish}). Please share the price and delivery time.${extra||""}`;
+  return WA + encodeURIComponent(t);
+}
 function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 1800);
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"), 2200);
 }
-
-function fmtTime(iso){
-  const d = new Date(iso);
-  return d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-}
-function fmtDay(iso){
-  const d = new Date(iso);
-  const today = new Date();
-  const yest = new Date(); yest.setDate(today.getDate()-1);
-  if(d.toDateString()===today.toDateString()) return 'Aaj · '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-  if(d.toDateString()===yest.toDateString()) return 'Kal · '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-  return d.toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short', year:'numeric'});
-}
-
-function checkGoalFlags(tags){
-  const flagged = [];
-  goals.forEach(g=>{
-    const watch = (g.watchTags||[]).map(t=>t.toLowerCase());
-    if(watch.some(w=>tags.includes(w))) flagged.push(g.title);
-  });
-  return flagged;
-}
-
-function getPatternInfo(tags){
-  if(!tags.length) return null;
-  const tagCounts = {};
-  tags.forEach(tag=>{ tagCounts[tag] = entries.filter(e=>e.tags.includes(tag)).length; });
-  const topTag = Object.keys(tagCounts).sort((a,b)=>tagCounts[b]-tagCounts[a])[0];
-  const topTagCount = topTag ? tagCounts[topTag] : 0;
-  if(!topTag || topTagCount < 2) return null;
-  const related = entries.filter(e=>e.tags.includes(topTag)).sort((a,b)=>new Date(b.ts)-new Date(a.ts));
-  const mistakeCount = related.filter(e=>e.type==='mistake').length;
-  const winCount = related.filter(e=>e.type==='win').length;
-  const withNote = related.find(e=>e.note);
-  const example = withNote || related[0];
-  return {topTag, topTagCount, mistakeCount, winCount, example};
-}
-
-function renderPatternPreview(){
-  const el = document.getElementById('patternPreview');
-  if(!el) return;
-  const info = getPatternInfo(state.pendingTags);
-  if(!info){ el.innerHTML=''; return; }
-  let head = `🔁 <b>#${escapeHtml(info.topTag)}</b> ye pehle ${info.topTagCount} baar aa chuka hai`;
-  if(info.mistakeCount>=2) head += ` — ${info.mistakeCount} baar mistake ke saath`;
-  else if(info.winCount>=2) head += ` — ${info.winCount} baar win ke saath`;
-  const exText = info.example.note || info.example.text;
-  const trimmed = exText.length>140 ? exText.slice(0,140)+'…' : exText;
-  el.innerHTML = `<div class="pattern-alert">${head}.<span class="quote">Pichhli baar tune likha tha: "${escapeHtml(trimmed)}"</span></div>`;
-}
-
-/* ---------- RENDER ROOT ---------- */
 function render(){
-  document.querySelectorAll('.tabbar button').forEach(b=>{
-    b.classList.toggle('active', b.dataset.tab===state.tab);
+  const list = PRODUCTS.filter(p => {
+    const catOk = activeCat==="all" ? true : activeCat==="wishlist" ? wishlist.has(p.id) : p.cat===activeCat;
+    const qOk = !query || (p.name+" "+p.finish+" "+p.dims+" "+CATS[p.cat]).toLowerCase().includes(query);
+    return catOk && qOk;
   });
-  const main = document.getElementById('main');
-  if(state.tab==='add') main.innerHTML = renderAdd();
-  else if(state.tab==='timeline') main.innerHTML = renderTimeline();
-  else if(state.tab==='ask') main.innerHTML = renderAsk();
-  else if(state.tab==='summary') main.innerHTML = renderSummary();
-  else if(state.tab==='goals') main.innerHTML = renderGoals();
-  attachHandlers();
-}
-
-/* ---------- ADD TAB ---------- */
-function renderAdd(){
-  const chips = Object.keys(TYPES).map(k=>{
-    const sel = state.selectedType===k ? 'selected' : '';
-    return `<div class="type-chip ${k} ${sel}" data-type="${k}"><span class="dot"></span>${TYPES[k].icon} ${TYPES[k].label}</div>`;
-  }).join('');
-  const tagChips = state.pendingTags.map((t,i)=>`<span class="tagchip">#${t}<button data-rmtag="${i}">×</button></span>`).join('');
-
-  const theoryHtml = theories.length ? `
-    <label class="field-label">Koi theory apply hoti hai kya (optional)</label>
-    <div class="theory-row">
-      ${theories.map(t=>`<div class="theory-chip ${state.selectedTheory===t.id?'selected':''}" data-theoryid="${t.id}">${escapeHtml(t.title)}</div>`).join('')}
-    </div>
-  ` : '';
-
-  const noteHtml = state.showNote ? `
-    <label class="field-label">Extra note (context, koi aur baat)</label>
-    <textarea id="entryNote" rows="3" placeholder="jaise: bahan se jhagda hua, ye wajah thi, papa ne uska saath diya..."></textarea>
-  ` : `<button class="note-toggle" id="showNoteBtn">+ Extra note add karo</button>`;
-
-  return `
-    <label class="field-label">Kis type ki baat hai</label>
-    <div class="type-row">${chips}</div>
-    <label class="field-label">Kya hua</label>
-    <textarea id="entryText" rows="4" placeholder="Jo maayne rakhta hai, wahi likh — chhota ho ya bada."></textarea>
-    <label class="field-label">Tags (jaise reshift, trading, health)</label>
-    <input type="text" id="tagInput" placeholder="tag likho aur Enter dabao">
-    <div class="tagchips">${tagChips}</div>
-    <div id="patternPreview"></div>
-    ${theoryHtml}
-    ${noteHtml}
-    <button class="save-btn" id="saveEntryBtn">Save karo</button>
-    <div id="flagArea"></div>
-  `;
-}
-
-/* ---------- TIMELINE TAB ---------- */
-function renderTimeline(){
-  let list = entries.slice();
-  if(state.filterType) list = list.filter(e=>e.type===state.filterType);
-  if(state.filterTag) list = list.filter(e=>e.tags.includes(state.filterTag));
-  if(state.searchQuery){
-    const q = state.searchQuery.toLowerCase();
-    list = list.filter(e=> e.text.toLowerCase().includes(q) || (e.note||'').toLowerCase().includes(q) || e.tags.some(t=>t.includes(q)));
+  countEl.textContent = list.length + (list.length===1?" piece":" pieces");
+  if(!list.length){
+    const msg = activeCat==="wishlist"
+      ? `<div class="empty"><div class="big">Your wishlist is empty</div>Tap the heart icon on any almari, bed, or sofa to save it here.</div>`
+      : `<div class="empty"><div class="big">Not in this catalog</div>That piece may still be at the showroom — WhatsApp us the name and we'll check stock.</div>`;
+    grid.innerHTML = msg;
+    return;
   }
-  const allTags = [...new Set(entries.flatMap(e=>e.tags))].slice(0,12);
-  const typeChips = Object.keys(TYPES).map(k=>{
-    return `<div class="filter-chip ${state.filterType===k?'active':''}" data-ftype="${k}">${TYPES[k].icon} ${TYPES[k].label}</div>`;
-  }).join('');
-  const tagChips = allTags.map(t=>`<div class="filter-chip ${state.filterTag===t?'active':''}" data-ftag="${t}">#${t}</div>`).join('');
-
-  if(list.length===0){
+  grid.innerHTML = list.map(p=>{
+    const idx = PRODUCTS.indexOf(p);
+    const saved = wishlist.has(p.id);
     return `
-      <input type="text" id="searchInput" placeholder="Search karo..." value="${state.searchQuery}">
-      <div class="filter-row" style="margin-top:10px">${typeChips}</div>
-      ${allTags.length?`<div class="filter-row">${tagChips}</div>`:''}
-      <div class="empty">Abhi koi entry nahi hai jo match kare.<br>Add tab se pehli baat likho.</div>
-    `;
-  }
-
-  const groups = {};
-  list.sort((a,b)=>new Date(b.ts)-new Date(a.ts)).forEach(e=>{
-    const key = new Date(e.ts).toDateString();
-    if(!groups[key]) groups[key]=[];
-    groups[key].push(e);
-  });
-
-  const groupsHtml = Object.keys(groups).map(key=>{
-    const dayEntries = groups[key].map(e=>entryCard(e)).join('');
-    return `<div class="day-group"><div class="day-label mono">${fmtDay(groups[key][0].ts)}</div>${dayEntries}</div>`;
-  }).join('');
-
-  return `
-    <input type="text" id="searchInput" placeholder="Search karo..." value="${state.searchQuery}">
-    <div class="filter-row" style="margin-top:10px">${typeChips}</div>
-    ${allTags.length?`<div class="filter-row">${tagChips}</div>`:''}
-    ${groupsHtml}
-  `;
+    <article class="card rv in" data-i="${idx}">
+      <div class="frame">
+        <img loading="lazy" src="${p.img}" alt="${p.name} — Jay Ambe Furniture Surat">
+        ${p.badge?`<span class="tag">${p.badge}</span>`:""}
+        <button class="fav ${saved?"active":""}" type="button" data-fav="${p.id}" aria-pressed="${saved}" aria-label="Save ${p.name} to wishlist">
+          <svg viewBox="0 0 24 24" fill="${saved?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        </button>
+        <button class="qv" type="button" data-qv="${idx}" aria-label="Quick view ${p.name}">Quick View</button>
+      </div>
+      <div class="cbody">
+        <span class="ccat">${CATS[p.cat]}</span>
+        <h3 class="cname">${p.name}</h3>
+        <div class="cspec">${p.dims} · ${p.finish}</div>
+        <div class="cfoot">
+          ${priceHTML(p)}
+          <a class="wa-mini" href="${waLink(p)}" target="_blank" rel="noopener">Inquiry</a>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
 }
 
-function entryCard(e){
-  const tagsHtml = e.tags.length ? `<div class="tags">${e.tags.map(t=>`<span>#${t}</span>`).join('')}</div>` : '';
-  const flagHtml = (e.flags&&e.flags.length) ? `<div class="flagbadge">⚠️ Goal se off-track ho sakta hai: ${e.flags.join(', ')}</div>` : '';
-  const noteHtml = e.note ? `<div class="note-txt">${escapeHtml(e.note)}</div>` : '';
-  const theoryObj = e.theoryId ? theories.find(t=>t.id===e.theoryId) : null;
-  const theoryHtml = theoryObj ? `<div class="theory-badge">◑ ${escapeHtml(theoryObj.title)}</div>` : '';
-  return `
-    <div class="entry-card ${e.type}">
-      <button class="del-x" data-delid="${e.id}">×</button>
-      <div class="entry-top"><span class="time mono">${fmtTime(e.ts)}</span><span class="etype">${TYPES[e.type].icon} ${TYPES[e.type].label}</span></div>
-      <div class="txt">${escapeHtml(e.text)}</div>
-      ${tagsHtml}${theoryHtml}${noteHtml}${flagHtml}
-    </div>
-  `;
-}
-function escapeHtml(s){
-  const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
-}
+document.getElementById("tabs").addEventListener("click", e=>{
+  const b=e.target.closest(".tab"); if(!b) return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  b.classList.add("active"); activeCat=b.dataset.cat; render();
+});
+qEl.addEventListener("input", ()=>{ query=qEl.value.trim().toLowerCase(); render(); });
+document.getElementById("priceToggle").addEventListener("change", e=>{ showPrices=e.target.checked; render(); });
 
-/* ---------- ASK TAB ---------- */
-function renderAsk(){
-  return `
-    <label class="field-label">Abhi kya soch raha hai / kya poochhna hai</label>
-    <textarea id="askText" rows="3" placeholder="jaise: ye naya business idea, ye trading move, ye confusion..."></textarea>
-    <button class="save-btn" id="askBtn">Purana pattern dikhao</button>
-    <div id="askResults"></div>
-  `;
-}
-
-function runAsk(query){
-  const words = query.toLowerCase().split(/[\s,.]+/).filter(w=>w.length>2 && !STOPWORDS.has(w));
-  if(words.length===0){
-    document.getElementById('askResults').innerHTML = `<div class="empty">Thoda aur specific likho, jaise koi tag ya keyword.</div>`;
+grid.addEventListener("click", e=>{
+  const favBtn = e.target.closest("[data-fav]");
+  if(favBtn){
+    const id = favBtn.dataset.fav;
+    if(wishlist.has(id)){ wishlist.delete(id); showToast("Removed from wishlist"); }
+    else { wishlist.add(id); showToast("Saved to wishlist ✓"); }
+    saveWishlist();
+    render();
     return;
   }
-  const scored = entries.map(e=>{
-    const hay = (e.text+' '+(e.note||'')+' '+e.tags.join(' ')).toLowerCase();
-    let score = 0;
-    words.forEach(w=>{ if(hay.includes(w)) score++; });
-    return {e, score};
-  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
-
-  const matched = scored.map(x=>x.e);
-  if(matched.length===0){
-    document.getElementById('askResults').innerHTML = `<div class="empty">Is se milta-julta pehle kuch nahi mila. Ye pehli baar ho raha hai — apna judgement use karo, aur ise likh lena taki agli baar reference mile.</div>`;
-    return;
-  }
-
-  const counts = {milestone:0,mistake:0,win:0,pattern:0,idea:0};
-  matched.forEach(e=>counts[e.type]++);
-  const statsHtml = `
-    <div class="ask-result-summary">
-      <div class="stat-box"><div class="num" style="color:var(--gold)">${counts.milestone}</div><div class="lbl">Milestone</div></div>
-      <div class="stat-box"><div class="num" style="color:var(--rust)">${counts.mistake}</div><div class="lbl">Mistake</div></div>
-      <div class="stat-box"><div class="num" style="color:var(--sage)">${counts.win}</div><div class="lbl">Win</div></div>
-      <div class="stat-box"><div class="num" style="color:var(--indigo)">${counts.pattern+counts.idea}</div><div class="lbl">Pattern/Idea</div></div>
-    </div>
-  `;
-
-  const flaggedGoals = [...new Set(matched.flatMap(e=>e.flags||[]))];
-  const goalNote = flaggedGoals.length ? `<div class="goal-flag-note">Iska connection tere goal <b>${flaggedGoals.join(', ')}</b> se pehle bhi raha hai — ${matched.filter(e=>(e.flags||[]).some(f=>flaggedGoals.includes(f))).length} entries mein.</div>` : '';
-
-  const theoryIds = matched.map(e=>e.theoryId).filter(Boolean);
-  const theoryCounts = {};
-  theoryIds.forEach(id=>theoryCounts[id]=(theoryCounts[id]||0)+1);
-  const topTheoryId = Object.keys(theoryCounts).sort((a,b)=>theoryCounts[b]-theoryCounts[a])[0];
-  const theoryNote = topTheoryId ? (()=>{
-    const th = theories.find(t=>t.id===topTheoryId);
-    return th ? `<div class="goal-flag-note" style="background:var(--indigo-bg); border-color:var(--indigo)">◑ Ye <b>${escapeHtml(th.title)}</b> jaisa lag raha hai — ${theoryCounts[topTheoryId]} purani entries isi se juri hain.</div>` : '';
-  })() : '';
-
-  const cardsHtml = matched.slice(0,15).map(e=>entryCard(e)).join('');
-  document.getElementById('askResults').innerHTML = `
-    <div class="section-title">${matched.length} milti-julti entries mili</div>
-    ${statsHtml}${goalNote}${theoryNote}${cardsHtml}
-  `;
-}
-
-/* ---------- SUMMARY TAB ---------- */
-function renderSummary(){
-  const now = new Date();
-  let curStart, curEnd, prevStart, prevEnd, curLabel, prevLabel;
-  if(state.summaryPeriod==='week'){
-    const day = now.getDay();
-    curStart = new Date(now); curStart.setDate(now.getDate()-day); curStart.setHours(0,0,0,0);
-    curEnd = new Date(curStart); curEnd.setDate(curStart.getDate()+7);
-    prevStart = new Date(curStart); prevStart.setDate(curStart.getDate()-7);
-    prevEnd = curStart;
-    curLabel='Ye hafta'; prevLabel='Pichhla hafta';
-  } else {
-    curStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    curEnd = new Date(now.getFullYear(), now.getMonth()+1, 1);
-    prevStart = new Date(now.getFullYear(), now.getMonth()-1, 1);
-    prevEnd = curStart;
-    curLabel='Ye mahina'; prevLabel='Pichhla mahina';
-  }
-  const inRange = (e,s,en)=>{const t=new Date(e.ts); return t>=s && t<en;};
-  const cur = entries.filter(e=>inRange(e,curStart,curEnd));
-  const prev = entries.filter(e=>inRange(e,prevStart,prevEnd));
-
-  function countBy(list){ const c={milestone:0,mistake:0,win:0,pattern:0,idea:0}; list.forEach(e=>c[e.type]++); return c; }
-  const cc = countBy(cur), pc = countBy(prev);
-  const maxVal = Math.max(1,...Object.values(cc),...Object.values(pc));
-
-  const colors = {milestone:'var(--gold)',mistake:'var(--rust)',win:'var(--sage)',pattern:'var(--indigo)',idea:'var(--indigo)'};
-  const rows = Object.keys(TYPES).map(k=>{
-    const pct = (cc[k]/maxVal*100).toFixed(0);
-    return `<div class="compare-row"><div class="lbl">${TYPES[k].icon} ${TYPES[k].label}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${colors[k]}"></div></div><div class="count mono">${cc[k]}</div></div>`;
-  }).join('');
-  const prevRows = Object.keys(TYPES).map(k=>{
-    const pct = (pc[k]/maxVal*100).toFixed(0);
-    return `<div class="compare-row"><div class="lbl">${TYPES[k].icon} ${TYPES[k].label}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${colors[k]}; opacity:0.45"></div></div><div class="count mono">${pc[k]}</div></div>`;
-  }).join('');
-
-  const milestones = cur.filter(e=>e.type==='milestone');
-  const mistakes = cur.filter(e=>e.type==='mistake');
-  const milestoneHtml = milestones.length ? `<ul class="highlight-list">${milestones.map(e=>`<li>🎯 ${escapeHtml(e.text)}</li>`).join('')}</ul>` : `<div class="empty" style="padding:12px 0">Is period mein koi milestone nahi likha.</div>`;
-  const mistakeHtml = mistakes.length ? `<ul class="highlight-list">${mistakes.map(e=>`<li>⚠️ ${escapeHtml(e.text)}</li>`).join('')}</ul>` : '';
-
-  const allTagsAll = [...new Set(entries.flatMap(e=>e.tags))];
-  const repeatTags = allTagsAll.map(tag=>{
-    const list = entries.filter(e=>e.tags.includes(tag));
-    const mCount = list.filter(e=>e.type==='mistake').length;
-    return {tag, total:list.length, mCount};
-  }).filter(x=>x.total>=3).sort((a,b)=>b.mCount-a.mCount || b.total-a.total).slice(0,6);
-  const repeatHtml = repeatTags.length ? repeatTags.map(r=>{
-    const flagPart = r.mCount>=2 ? ` — ${r.mCount} baar mistake ke saath, dhyaan dene layak` : '';
-    return `<div class="pattern-list-item">🔁 <b>#${escapeHtml(r.tag)}</b> ${r.total} baar aaya hai${flagPart}</div>`;
-  }).join('') : `<div class="empty" style="padding:12px 0">Abhi koi tag itni baar repeat nahi hua ki pattern nazar aaye.</div>`;
-
-  return `
-    <div class="period-toggle">
-      <button class="${state.summaryPeriod==='week'?'active':''}" data-period="week">Weekly</button>
-      <button class="${state.summaryPeriod==='month'?'active':''}" data-period="month">Monthly</button>
-    </div>
-    <div class="section-title">${curLabel} (total ${cur.length})</div>
-    ${rows}
-    <div class="section-title" style="opacity:0.7">${prevLabel} (total ${prev.length})</div>
-    ${prevRows}
-    <div class="section-title">Milestones is period mein</div>
-    ${milestoneHtml}
-    ${mistakeHtml ? `<div class="section-title">Mistakes jo track hui</div>${mistakeHtml}` : ''}
-    <div class="section-title">Repeating patterns (overall)</div>
-    ${repeatHtml}
-  `;
-}
-
-/* ---------- GOALS TAB ---------- */
-function renderGoals(){
-  const goalCards = goals.map((g,i)=>`
-    <div class="goal-card">
-      <button class="gdel" data-delgoal="${i}">×</button>
-      <div class="gtitle">${escapeHtml(g.title)}</div>
-      <div class="gwatch">Watch tags: ${g.watchTags.length? g.watchTags.map(t=>'#'+t).join(', ') : '—'}</div>
-    </div>
-  `).join('');
-
-  const theoryCards = theories.map((t,i)=>`
-    <div class="theory-card">
-      <button class="gdel" data-deltheory="${i}">×</button>
-      <div class="ttitle">${escapeHtml(t.title)}</div>
-      <div class="tdesc">${escapeHtml(t.description)}</div>
-    </div>
-  `).join('');
-
-  return `
-    <div class="section-title">Tu kya banna chahta hai</div>
-    <div class="vision-box">
-      <textarea id="visionInput" rows="3" placeholder="jaise: ek independent business banana jo bina inventory ke chale, aur trading me discipline se consistent rehna...">${escapeHtml(vision)}</textarea>
-      <button class="small-btn" id="saveVisionBtn">Save karo</button>
-    </div>
-    <div style="font-size:11.5px; color:var(--paper-dim); margin-top:-8px; margin-bottom:18px;">Ye har baar app kholne par upar halka sa dikhega — reminder ke liye.</div>
-
-    <div class="section-title">Teri Theories</div>
-    <div style="font-size:12.5px; color:var(--paper-dim); margin-bottom:12px; line-height:1.5">
-      Jo bhi apne life ke patterns ke baare mein theory bana raha hai (jaise Temperature Theory, Desperation = Delay) — yahan likh de. Entry add karte waqt tag kar sakta hai, aur Ask mein bhi ye pattern dikhega.
-    </div>
-    ${theoryCards}
-    <div class="add-goal-box">
-      <label class="field-label">Nayi theory</label>
-      <input type="text" id="theoryTitle" placeholder="jaise: Temperature Theory">
-      <label class="field-label">Kya kehti hai</label>
-      <textarea id="theoryDesc" rows="2" placeholder="jaise: sahi outcome ke liye seedha peecha karne ki bajaye sahi conditions banani padti hain..."></textarea>
-      <button class="small-btn" id="addTheoryBtn">Theory add karo</button>
-    </div>
-
-    <div class="section-title" style="margin-top:26px">Tere core goals</div>
-    <div style="font-size:12.5px; color:var(--paper-dim); margin-bottom:12px; line-height:1.5">
-      Goal set karo, aur uske "watch tags" bhi — jab koi entry in tags se match karegi, wo entry par flag lagega. Ye judge nahi karega, bas ek reminder dega.
-    </div>
-    ${goalCards}
-    <div class="add-goal-box">
-      <label class="field-label">Naya goal</label>
-      <input type="text" id="goalTitle" placeholder="jaise: Trading discipline">
-      <label class="field-label">Watch tags (comma se alag)</label>
-      <input type="text" id="goalWatch" placeholder="jaise: impulsive, fomo, overtrade">
-      <button class="small-btn" id="addGoalBtn">Goal add karo</button>
-    </div>
-
-    <div class="privacy-note">
-      Ye sab data (entries, theories, goals, vision) tere apne Google Sheet mein save hota hai — sirf tere Google account se juda, ek secret key se protected. Koi bhi random insaan ye data access nahi kar sakta.
-    </div>
-    <button class="reset-link" id="resetBtn">Sab data delete karo</button>
-  `;
-}
-
-/* ---------- HANDLERS ---------- */
-function attachHandlers(){
-  document.querySelectorAll('.type-chip').forEach(c=>{
-    c.onclick = ()=>{ state.selectedType = c.dataset.type; render(); };
-  });
-  const tagInput = document.getElementById('tagInput');
-  if(tagInput){
-    tagInput.onkeydown = (ev)=>{
-      if(ev.key==='Enter'){
-        ev.preventDefault();
-        const v = tagInput.value.trim().toLowerCase().replace(/^#/,'');
-        if(v && !state.pendingTags.includes(v)) state.pendingTags.push(v);
-        tagInput.value='';
-        render();
-      }
-    };
-  }
-  document.querySelectorAll('[data-rmtag]').forEach(b=>{
-    b.onclick = ()=>{ state.pendingTags.splice(parseInt(b.dataset.rmtag),1); render(); };
-  });
-  if(state.tab==='add') renderPatternPreview();
-  const showNoteBtn = document.getElementById('showNoteBtn');
-  if(showNoteBtn){ showNoteBtn.onclick = ()=>{ state.showNote = true; render(); }; }
-
-  document.querySelectorAll('[data-theoryid]').forEach(c=>{
-    c.onclick = ()=>{ state.selectedTheory = state.selectedTheory===c.dataset.theoryid ? null : c.dataset.theoryid; render(); };
-  });
-
-  const saveBtn = document.getElementById('saveEntryBtn');
-  if(saveBtn){
-    saveBtn.onclick = async ()=>{
-      const txt = document.getElementById('entryText').value.trim();
-      if(!txt){ showToast('Kuch to likho'); return; }
-      const noteEl = document.getElementById('entryNote');
-      const note = noteEl ? noteEl.value.trim() : '';
-      const flags = checkGoalFlags(state.pendingTags);
-      const entry = { id: Date.now()+'-'+Math.random().toString(36).slice(2,7), ts: new Date().toISOString(), type: state.selectedType, text: txt, tags: state.pendingTags.slice(), flags, note: note||null, theoryId: state.selectedTheory||null };
-      entries.unshift(entry);
-      await saveEntries();
-      const flagHtml = flags.length ? `<div class="flag-note">⚠️ Ye entry tere goal <b>${flags.join(', ')}</b> ke against ja sakti hai. Bas dhyaan mein rakhna.</div>` : '';
-      state.pendingTags = [];
-      state.showNote = false;
-      state.selectedTheory = null;
-      document.getElementById('entryText').value='';
-      showToast('Saved ✓');
-      render();
-      document.getElementById('flagArea').innerHTML = flagHtml;
-    };
-  }
-  document.querySelectorAll('[data-delid]').forEach(b=>{
-    b.onclick = async ()=>{
-      entries = entries.filter(e=>e.id!==b.dataset.delid);
-      await saveEntries();
-      render();
-    };
-  });
-  const searchInput = document.getElementById('searchInput');
-  if(searchInput){
-    searchInput.oninput = ()=>{ state.searchQuery = searchInput.value; renderTimelineInPlace(); };
-  }
-  document.querySelectorAll('[data-ftype]').forEach(c=>{
-    c.onclick = ()=>{ state.filterType = state.filterType===c.dataset.ftype ? null : c.dataset.ftype; render(); };
-  });
-  document.querySelectorAll('[data-ftag]').forEach(c=>{
-    c.onclick = ()=>{ state.filterTag = state.filterTag===c.dataset.ftag ? null : c.dataset.ftag; render(); };
-  });
-  const askBtn = document.getElementById('askBtn');
-  if(askBtn){
-    askBtn.onclick = ()=>{
-      const q = document.getElementById('askText').value.trim();
-      if(!q){ showToast('Pehle apni baat likho'); return; }
-      runAsk(q);
-    };
-  }
-  document.querySelectorAll('[data-period]').forEach(b=>{
-    b.onclick = ()=>{ state.summaryPeriod = b.dataset.period; render(); };
-  });
-  const addGoalBtn = document.getElementById('addGoalBtn');
-  if(addGoalBtn){
-    addGoalBtn.onclick = async ()=>{
-      const title = document.getElementById('goalTitle').value.trim();
-      const watch = document.getElementById('goalWatch').value.trim();
-      if(!title){ showToast('Goal ka naam likho'); return; }
-      const watchTags = watch ? watch.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean) : [];
-      goals.push({title, watchTags});
-      await saveGoals();
-      render();
-    };
-  }
-  document.querySelectorAll('[data-delgoal]').forEach(b=>{
-    b.onclick = async ()=>{
-      goals.splice(parseInt(b.dataset.delgoal),1);
-      await saveGoals();
-      render();
-    };
-  });
-  const saveVisionBtn = document.getElementById('saveVisionBtn');
-  if(saveVisionBtn){
-    saveVisionBtn.onclick = async ()=>{
-      vision = document.getElementById('visionInput').value.trim();
-      await saveVision();
-      showToast('Goal save ho gaya');
-    };
-  }
-  const addTheoryBtn = document.getElementById('addTheoryBtn');
-  if(addTheoryBtn){
-    addTheoryBtn.onclick = async ()=>{
-      const title = document.getElementById('theoryTitle').value.trim();
-      const desc = document.getElementById('theoryDesc').value.trim();
-      if(!title){ showToast('Theory ka naam likho'); return; }
-      theories.push({id: Date.now()+'-'+Math.random().toString(36).slice(2,5), title, description: desc});
-      await saveTheories();
-      render();
-    };
-  }
-  document.querySelectorAll('[data-deltheory]').forEach(b=>{
-    b.onclick = async ()=>{
-      theories.splice(parseInt(b.dataset.deltheory),1);
-      await saveTheories();
-      render();
-    };
-  });
-  const resetBtn = document.getElementById('resetBtn');
-  if(resetBtn){
-    resetBtn.onclick = async ()=>{
-      if(confirm('Pakka sab entries, goals, theories aur vision delete karne hain? Ye wapas nahi aayega.')){
-        entries = []; goals = []; theories = []; vision = '';
-        await saveEntries(); await saveGoals(); await saveTheories(); await saveVision();
-        render();
-        showToast('Sab clear ho gaya');
-      }
-    };
-  }
-}
-
-function renderTimelineInPlace(){
-  document.getElementById('main').innerHTML = renderTimeline();
-  attachHandlers();
-}
-
-document.querySelectorAll('nav.tabbar button').forEach(b=>{
-  b.onclick = ()=>{ state.tab = b.dataset.tab; render(); };
+  const qvBtn = e.target.closest("[data-qv]");
+  if(qvBtn) openModal(+qvBtn.dataset.qv);
 });
 
-loadAll();
+const modal=document.getElementById("modal");
+const mWish=document.getElementById("mWish");
+function syncModalWish(){
+  if(currentModalIdx===null) return;
+  const saved = wishlist.has(PRODUCTS[currentModalIdx].id);
+  mWish.textContent = saved ? "Saved in Wishlist ✓" : "Save to Wishlist";
+}
+function openModal(i){
+  currentModalIdx = i;
+  const p=PRODUCTS[i];
+  document.getElementById("mImg").src=p.img;
+  document.getElementById("mImg").alt=p.name+" — Jay Ambe Furniture Surat";
+  document.getElementById("mCat").textContent=CATS[p.cat];
+  document.getElementById("mTitle").textContent=p.name;
+  document.getElementById("mSpec").textContent=`${p.dims} · Finish: ${p.finish}`;
+  document.getElementById("mPrice").textContent = showPrices ? fmt(p.ind)+"*" : "Price on WhatsApp";
+  document.getElementById("mPriceNote").textContent = showPrices ? "indicative — confirm on WhatsApp" : "direct showroom pricing";
+  document.getElementById("mDesc").textContent=p.desc;
+  document.getElementById("mList").innerHTML=p.feats.map(f=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${f}</li>`).join("");
+  document.getElementById("mWa").href=waLink(p," I saw it in your online catalog.");
+  syncModalWish();
+  modal.classList.add("open"); document.body.style.overflow="hidden";
+}
+mWish.addEventListener("click", ()=>{
+  if(currentModalIdx===null) return;
+  const id = PRODUCTS[currentModalIdx].id;
+  if(wishlist.has(id)){ wishlist.delete(id); showToast("Removed from wishlist"); }
+  else { wishlist.add(id); showToast("Saved to wishlist ✓"); }
+  saveWishlist();
+  syncModalWish();
+  render();
+});
+function closeModal(){ modal.classList.remove("open"); document.body.style.overflow=""; currentModalIdx=null; }
+document.getElementById("mClose").addEventListener("click", closeModal);
+document.getElementById("mBack").addEventListener("click", closeModal);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+document.getElementById("copyBtn").addEventListener("click", ()=>{
+  const num="6354254255";
+  const done=()=>{ document.getElementById("copyTxt").textContent="Copied ✓ 6354254255"; showToast("Phone number copied ✓"); setTimeout(()=>document.getElementById("copyTxt").textContent="Tap to copy — 6354254255",2500); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(num).then(done).catch(()=>fallback()); } else fallback();
+  function fallback(){
+    const ta=document.createElement("textarea"); ta.value=num; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ showToast("Long-press the number to copy"); }
+    document.body.removeChild(ta);
+  }
+});
+
+const hdr=document.getElementById("hdr");
+addEventListener("scroll", ()=>hdr.classList.toggle("scrolled", scrollY>10), {passive:true});
+const burger=document.getElementById("burger"), mnav=document.getElementById("mnav");
+burger.addEventListener("click", ()=>{ const o=mnav.classList.toggle("open"); burger.setAttribute("aria-expanded",o); });
+mnav.addEventListener("click", e=>{ if(e.target.tagName==="A") mnav.classList.remove("open"); });
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+syncWishlistUI();
+render();
 </script>
 </body>
 </html>
